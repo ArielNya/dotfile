@@ -14,6 +14,8 @@ PanelWindow {
             ["SUPER + Space", "launcher"],
             ["SUPER + Escape", "power menu"],
             ["SUPER + /", "this cheatsheet"],
+            ["SUPER + A", "control center"],
+            ["SUPER + ,", "settings"],
             ["SUPER + Q", "close window"],
         ] },
         { title: "Windows", color: Theme.violet, binds: [

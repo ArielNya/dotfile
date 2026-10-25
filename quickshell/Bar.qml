@@ -9,6 +9,7 @@ import Quickshell.Widgets
 PanelWindow {
     id: bar
     signal powerClicked()
+    signal controlClicked()
 
     anchors { top: true; left: true; right: true }
     implicitHeight: 41
@@ -138,6 +139,19 @@ PanelWindow {
                 text: (charging ? "󰂄 " : "󰁹 ") + Math.round((dev?.percentage ?? 0) * 100) + "%"
                 color: !charging && (dev?.percentage ?? 1) < 0.2 ? Theme.coral : Theme.violet
                 font { family: Theme.font; pixelSize: 13 }
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: "󰒓"
+                color: Theme.electric
+                font { family: Theme.font; pixelSize: 15 }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: bar.controlClicked()
+                }
             }
 
             Text {

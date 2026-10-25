@@ -31,13 +31,15 @@ In QML, every color comes from `quickshell/Theme.qml`.
   - `Launcher.qml`: an app launcher you can search
   - `Notifications.qml`: the notification daemon. Popups show in the top-right and close after 5s. Critical ones stay until you click them.
   - `PowerMenu.qml`: lock / logout / reboot / shutdown
+  - `ControlCenter.qml`: opens from the 󰒓 bar button. Wi-Fi (with a network list and password prompt), Bluetooth devices, power profile, night light, Do Not Disturb, and volume / mic / brightness sliders
+  - `SettingsWindow.qml`: opens from the gear in the control center. Change gaps, rounding, border size and blur live, and pick a wallpaper from `~/.config/wallpapers`. Your choices are saved in `~/.local/state/celeste/`, outside the repo.
   - `Cheatsheet.qml`: on-screen keybind list (`SUPER + /`). If you change binds in `hyprland.lua`, update its list too.
 
 ## Dependencies
 
-`hyprland`, `hyprpaper`, `quickshell`, `kitty`, `pipewire` + `wireplumber`, `upower`, `ttf-jetbrains-mono-nerd`, and `hyprlock` for the Lock button.
+`hyprland`, `hyprpaper`, `quickshell`, `kitty`, `pipewire` + `wireplumber`, `upower`, `ttf-jetbrains-mono-nerd`, and `hyprlock` for the Lock button. The control center also uses `networkmanager` (Wi-Fi), `bluez` + `bluez-utils` (Bluetooth), `power-profiles-daemon`, `brightnessctl` and `hyprsunset` (night light).
 
-Arch: `sudo pacman -S hyprland hyprpaper kitty pipewire wireplumber upower ttf-jetbrains-mono-nerd hyprlock`, then get `quickshell` from the AUR (`yay -S quickshell`).
+Arch: `sudo pacman -S hyprland hyprpaper kitty pipewire wireplumber upower ttf-jetbrains-mono-nerd hyprlock networkmanager bluez bluez-utils power-profiles-daemon brightnessctl hyprsunset`, then get `quickshell` from the AUR (`yay -S quickshell`).
 
 Don't run another notification daemon (mako, dunst, swaync) alongside this one. Quickshell needs to own the notification service.
 
@@ -57,6 +59,8 @@ hyprctl reload   # or log out and back in
 | `SUPER + Space` | launcher |
 | `SUPER + Escape` | power menu |
 | `SUPER + /` | keybind cheatsheet (Esc closes it) |
+| `SUPER + A` | control center |
+| `SUPER + ,` | settings |
 | `SUPER + Q` | close window |
 | `SUPER + V` | float (and center) / tile |
 | `SUPER + F` | fullscreen |

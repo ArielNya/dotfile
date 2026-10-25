@@ -3,6 +3,11 @@
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
+-- Look values saved by the Quickshell settings window; the numbers below are the defaults
+local state = (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/celeste"
+local ok, look = pcall(dofile, state .. "/look.lua")
+if not ok or type(look) ~= "table" then look = {} end
+
 local terminal = "kitty"
 local mod = "SUPER"
 
@@ -22,9 +27,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in = 3,
-        gaps_out = 5,
-        border_size = 2,
+        gaps_in = look.gaps_in or 3,
+        gaps_out = look.gaps_out or 5,
+        border_size = look.border_size or 2,
         col = {
             active_border = { colors = { "rgba(4a6cf7ff)", "rgba(9a6bffff)", "rgba(e05fd0ff)" }, angle = 45 },
             inactive_border = "rgba(2a2350cc)",
@@ -34,12 +39,12 @@ hl.config({
     },
 
     decoration = {
-        rounding = 12,
+        rounding = look.rounding or 12,
         active_opacity = 1.0,
         inactive_opacity = 0.94,
 
         blur = {
-            enabled = true,
+            enabled = look.blur ~= false,
             size = 6,
             passes = 3,
             vibrancy = 0.2,
@@ -119,6 +124,8 @@ hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("qs ipc call power toggle"))
 hl.bind(mod .. " + slash", hl.dsp.exec_cmd("qs ipc call cheatsheet toggle"))
+hl.bind(mod .. " + A", hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
+hl.bind(mod .. " + comma", hl.dsp.exec_cmd("qs ipc call settings toggle"))
 hl.bind(mod .. " + V", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
     hl.dispatch(hl.dsp.window.center())
