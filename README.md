@@ -34,7 +34,7 @@ In QML, every color comes from `quickshell/Theme.qml`.
   - `ControlCenter.qml`: opens from the 󰒓 bar button. Wi-Fi (with a network list and password prompt), Bluetooth devices, power profile, night light, Do Not Disturb, and volume / mic / brightness sliders
   - `SettingsWindow.qml`: opens from the gear in the control center. Change gaps, rounding, border size and blur live, and pick a wallpaper from `~/.config/wallpapers`. Your choices are saved in `~/.local/state/celeste/`, outside the repo.
   - `Cheatsheet.qml`: on-screen keybind list (`SUPER + /`). If you change binds in `hyprland.lua`, update its list too.
-- **emacs/**: a small Emacs setup for notes and writing, with the same palette. Text and Org files open soft-wrapped in a centered column (olivetti). Spell checking covers English and Brazilian Portuguese at the same time (jinx). Grammar checking runs offline through LanguageTool (ltex-ls-plus). Notes go to `~/notes` (Org). Emacs opens on a start screen that lists the keybinds, both the ones listed below and the basic Emacs ones; `C-c h` brings it back. Accents come from the ABNT layout's dead keys, like everywhere else; `C-\` turns on Emacs's own accent input (`~a` → ã, `'e` → é, `,c` → ç) for when they don't work.
+- **emacs/**: Emacs for notes and creative writing, with Vim keys (evil) and a `SPC` leader menu (which-key shows the options as you type). `themes/celeste-theme.el` is a theme built from the palette, plus doom-modeline, nerd icons and a dashboard start screen. Fuzzy menus and search come from Vertico, Orderless, Marginalia and Consult, and Corfu adds completion popups. Linked notes (Denote) live in `~/notes`, with backlinks, tags and full-text search. Spell checking covers English and Brazilian Portuguese at the same time (jinx), and grammar runs offline through LanguageTool (ltex-ls-plus). Writing tools: a centered column, focus mode, word count and word goals, synonyms (Power Thesaurus) and a dictionary (dict.org), nicer Org (org-modern) and Markdown. Accents come from the ABNT layout's dead keys; `SPC w a` turns on Emacs's own accent input (`~a` → ã, `'e` → é, `,c` → ç) for when they don't work.
 
 ## Dependencies
 
@@ -42,7 +42,7 @@ In QML, every color comes from `quickshell/Theme.qml`.
 
 Arch: `sudo pacman -S hyprland hyprpaper kitty pipewire wireplumber upower ttf-jetbrains-mono-nerd hyprlock networkmanager bluez bluez-utils power-profiles-daemon brightnessctl hyprsunset`, then get `quickshell` from the AUR (`yay -S quickshell`).
 
-Emacs: `sudo pacman -S emacs-wayland enchant hunspell-en_us jre-openjdk base-devel`, then `yay -S hunspell-pt-br ltex-ls-plus`. The first start downloads jinx and olivetti from MELPA and compiles jinx's small C module. Grammar checking is skipped if `ltex-ls-plus` isn't installed.
+Emacs: `sudo pacman -S emacs-wayland enchant hunspell-en_us jre-openjdk ripgrep base-devel`, then `yay -S hunspell-pt-br ltex-ls-plus`. The first start downloads the packages from MELPA (about a minute) and compiles jinx's small C module. Grammar checking is skipped if `ltex-ls-plus` isn't installed. Synonyms and the dictionary need internet.
 
 Don't run another notification daemon (mako, dunst, swaync) alongside this one. Quickshell needs to own the notification service.
 
@@ -79,18 +79,27 @@ hyprctl reload   # or log out and back in
 
 ### Emacs
 
+`SPC h h` shows the full keybind help inside Emacs. Press `SPC` and wait to see every leader menu. In insert mode the leader is `M-SPC`.
+
 | keys | action |
 |---|---|
-| `C-c h` | start screen with the keybind help (also shown when Emacs opens) |
-| `C-c c` | capture a note into `~/notes/inbox.org` |
-| `C-c n` | open the notes folder |
-| `C-c a` | Org agenda |
-| `C-c w` | toggle the centered writing column |
-| `C-c g` | grammar language: pt-BR ⇄ en-US |
-| `M-n` / `M-p` | next / previous grammar issue |
-| `M-$` | fix the misspelled word at point |
-| `C-M-$` | change spell-check languages |
-| `C-\` | toggle accent input (fallback for dead keys) |
+| `SPC SPC` | switch buffer |
+| `SPC f f` / `SPC f r` | find file / recent files |
+| `SPC n n` | new linked note (asks for title and tags) |
+| `SPC n f` | find a note (or create it) |
+| `SPC n l` / `SPC n b` | link to a note / show backlinks |
+| `SPC n i` | quick note into `~/notes/inbox.org` |
+| `SPC n a` | agenda |
+| `SPC s n` | search the text of all notes |
+| `SPC w w` / `SPC w f` | centered column / focus mode |
+| `SPC w g` | set a word goal (shown in the modeline) |
+| `SPC w t` / `SPC w d` | synonyms / dictionary for the word at point |
+| `SPC w l` | grammar language: pt-BR ⇄ en-US |
+| `SPC w a` | accent input (fallback for dead keys) |
+| `z=` | fix spelling |
+| `]s` / `[s` | next / previous misspelling |
+| `]g` / `[g` | next / previous grammar issue |
+| `SPC h h` | keybind help |
 
 Grammar is checked in Portuguese by default. To check one file in English, put `# LTeX: language=en-US` at its top (Org) or `<!-- LTeX: language=en-US -->` (Markdown).
 
