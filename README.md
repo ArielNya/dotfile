@@ -34,7 +34,7 @@ In QML, every color comes from `quickshell/Theme.qml`.
   - `ControlCenter.qml`: opens from the 󰒓 bar button. Wi-Fi (with a network list and password prompt), Bluetooth devices, power profile, night light, Do Not Disturb, and volume / mic / brightness sliders
   - `SettingsWindow.qml`: opens from the gear in the control center. Change gaps, rounding, border size and blur live, and pick a wallpaper from `~/.config/wallpapers`. Your choices are saved in `~/.local/state/celeste/`, outside the repo.
   - `Cheatsheet.qml`: on-screen keybind list (`SUPER + /`). If you change binds in `hyprland.lua`, update its list too.
-- **emacs/**: a small Emacs setup for notes and writing, with the same palette. Text and Org files open soft-wrapped in a centered column (olivetti). Spell checking covers English and Brazilian Portuguese at the same time (jinx). Grammar checking runs offline through LanguageTool (ltex-ls-plus). Notes go to `~/notes` (Org). Accents come from the ABNT layout's dead keys, like everywhere else; `C-\` turns on Emacs's own accent input (`~a` → ã, `'e` → é, `,c` → ç) for when they don't work.
+- **emacs/**: a small Emacs setup for notes and writing, with the same palette. Text and Org files open soft-wrapped in a centered column (olivetti). Spell checking covers English and Brazilian Portuguese at the same time (jinx). Grammar checking runs offline through LanguageTool (ltex-ls-plus). Notes go to `~/notes` (Org). Emacs opens on a start screen that lists the keybinds, both the ones listed below and the basic Emacs ones; `C-c h` brings it back. Accents come from the ABNT layout's dead keys, like everywhere else; `C-\` turns on Emacs's own accent input (`~a` → ã, `'e` → é, `,c` → ç) for when they don't work.
 
 ## Dependencies
 
@@ -81,6 +81,7 @@ hyprctl reload   # or log out and back in
 
 | keys | action |
 |---|---|
+| `C-c h` | start screen with the keybind help (also shown when Emacs opens) |
 | `C-c c` | capture a note into `~/notes/inbox.org` |
 | `C-c n` | open the notes folder |
 | `C-c a` | Org agenda |
