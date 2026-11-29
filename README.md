@@ -99,3 +99,4 @@ Grammar is checked in Portuguese by default. To check one file in English, put `
 - **Config errors after `hyprctl reload`**: this config needs Hyprland 0.55 or newer (`hyprctl version`). Run `hyprctl configerrors` to see what failed.
 - **`cannot open ~/.config/hypr/hyprland.lua`**: your `~/.config/hypr` has no `hyprland.lua`. Pull the latest version of this repo and run `install.sh` again.
 - **QML errors**: run `qs` in a terminal to see them.
+- **Emacs looks unchanged**: `~/.emacs` or `~/.emacs.d` takes priority over `~/.config/emacs`. `install.sh` moves them to `*.bak.*`; run it again. Inside Emacs, `M-: user-init-file` shows which config it loaded, and `emacs --debug-init` shows startup errors.

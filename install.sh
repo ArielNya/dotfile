@@ -17,3 +17,11 @@ for d in hypr kitty quickshell wallpapers emacs; do
     ln -s "$src/$d" "$target"
     echo "linked $target -> $src/$d"
 done
+
+# Emacs loads these instead of ~/.config/emacs when they exist, so move them aside.
+for old in "$HOME/.emacs" "$HOME/.emacs.el" "$HOME/.emacs.d"; do
+    if [ -e "$old" ] || [ -L "$old" ]; then
+        mv "$old" "$old.bak.$(date +%s)"
+        echo "backed up $old (Emacs would load it instead of $cfg/emacs)"
+    fi
+done
