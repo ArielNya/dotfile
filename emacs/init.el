@@ -80,6 +80,54 @@
 (global-set-key (kbd "C-c w") #'olivetti-mode)
 (global-set-key (kbd "C-c g") #'my/ltex-lang)
 
+;;; Start screen, doubles as the keybind help (C-c h)
+(defconst my/help-text "
+  C-x C-f   open / create a file       C-x C-s   save
+  C-x b     switch buffer              C-x k     close buffer
+  C-g       cancel anything            C-x C-c   quit
+  C-/       undo                       C-?       redo
+  C-SPC     start selecting            M-x       run a command by name
+
+  C-w / M-w / C-y   cut / copy / paste
+  C-s / C-r         search forward / backward
+  M-%               search and replace
+  C-a / C-e         start / end of line
+  M-< / M->         top / bottom of file
+  C-x o             other window       C-x 1     close the other windows
+
+Notes & writing
+  C-c c     capture a note             C-c n     notes folder
+  C-c a     agenda                     C-c w     writing column on / off
+  C-c g     grammar pt-BR / en-US      M-n M-p   next / previous grammar issue
+  M-$       fix spelling               C-M-$     spell-check languages
+  C-\\       accent input (~a ã, 'e é, ,c ç)
+
+Org
+  TAB       fold / unfold heading      S-TAB     fold everything
+  M-RET     new heading                M-← M-→   promote / demote
+  C-c C-t   cycle TODO / DONE          C-c C-l   insert link
+
+Help
+  C-c h     this screen                C-h k     what does this key do?
+  C-h b     every keybind              C-h t     the Emacs tutorial
+")
+
+(defun my/start-screen ()
+  "Return the start screen buffer."
+  (with-current-buffer (get-buffer-create "*start*")
+    (let ((inhibit-read-only t))
+      (erase-buffer)
+      (insert "\n" (propertize "  celeste · emacs" 'face '(:height 1.8 :weight bold :foreground "#e05fd0"))
+              "\n" (propertize "  notes and writing" 'face '(:foreground "#8a84b0"))
+              "\n\nEssentials" my/help-text))
+    (goto-char (point-min))
+    (special-mode)
+    (olivetti-mode 1)
+    (current-buffer)))
+
+(setq initial-buffer-choice #'my/start-screen)
+(global-set-key (kbd "C-c h") (lambda () (interactive) (switch-to-buffer (my/start-screen))))
+
 ;;; Don't lose work, remember things
 (let ((cache (expand-file-name "~/.cache/emacs/")))
   (make-directory cache t)
