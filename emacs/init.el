@@ -28,8 +28,11 @@
 (load-theme 'celeste t)
 (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :height 115)
 
+;; Icons need "Symbols Nerd Font Mono" (ttf-nerd-fonts-symbols-mono, or M-x nerd-icons-install-fonts).
 (use-package nerd-icons
-  :custom (nerd-icons-font-family "JetBrainsMono Nerd Font"))
+  :config
+  (when (display-graphic-p) (nerd-icons-set-font))
+  (add-hook 'server-after-make-frame-hook #'nerd-icons-set-font))
 
 (use-package doom-modeline
   :init (doom-modeline-mode 1)
@@ -139,7 +142,7 @@
   "Switch grammar checking between Portuguese and English."
   (interactive)
   (setq my/ltex-lang (if (equal my/ltex-lang "pt-BR") "en-US" "pt-BR"))
-  (when-let ((server (and (featurep 'eglot) (eglot-current-server))))
+  (when-let* ((server (and (featurep 'eglot) (eglot-current-server))))
     (eglot-signal-didChangeConfiguration server))
   (message "Grammar: %s" my/ltex-lang))
 

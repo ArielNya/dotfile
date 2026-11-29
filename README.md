@@ -42,7 +42,7 @@ In QML, every color comes from `quickshell/Theme.qml`.
 
 Arch: `sudo pacman -S hyprland hyprpaper kitty pipewire wireplumber upower ttf-jetbrains-mono-nerd hyprlock networkmanager bluez bluez-utils power-profiles-daemon brightnessctl hyprsunset`, then get `quickshell` from the AUR (`yay -S quickshell`).
 
-Emacs: `sudo pacman -S emacs-wayland enchant hunspell-en_us jre-openjdk ripgrep base-devel`, then `yay -S hunspell-pt-br ltex-ls-plus`. The first start downloads the packages from MELPA (about a minute) and compiles jinx's small C module. Grammar checking is skipped if `ltex-ls-plus` isn't installed. Synonyms and the dictionary need internet.
+Emacs: `sudo pacman -S emacs-wayland enchant hunspell-en_us jre-openjdk ripgrep ttf-nerd-fonts-symbols-mono base-devel`, then `yay -S hunspell-pt-br ltex-ls-plus`. The first start downloads the packages from MELPA (about a minute) and compiles jinx's small C module. Grammar checking is skipped if `ltex-ls-plus` isn't installed. Synonyms and the dictionary need internet.
 
 Don't run another notification daemon (mako, dunst, swaync) alongside this one. Quickshell needs to own the notification service.
 
