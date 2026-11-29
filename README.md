@@ -34,12 +34,15 @@ In QML, every color comes from `quickshell/Theme.qml`.
   - `ControlCenter.qml`: opens from the 󰒓 bar button. Wi-Fi (with a network list and password prompt), Bluetooth devices, power profile, night light, Do Not Disturb, and volume / mic / brightness sliders
   - `SettingsWindow.qml`: opens from the gear in the control center. Change gaps, rounding, border size and blur live, and pick a wallpaper from `~/.config/wallpapers`. Your choices are saved in `~/.local/state/celeste/`, outside the repo.
   - `Cheatsheet.qml`: on-screen keybind list (`SUPER + /`). If you change binds in `hyprland.lua`, update its list too.
+- **emacs/**: a small Emacs setup for notes and writing, with the same palette. Text and Org files open soft-wrapped in a centered column (olivetti). Spell checking covers English and Brazilian Portuguese at the same time (jinx). Grammar checking runs offline through LanguageTool (ltex-ls-plus). Notes go to `~/notes` (Org). Accents come from the ABNT layout's dead keys, like everywhere else; `C-\` turns on Emacs's own accent input (`~a` → ã, `'e` → é, `,c` → ç) for when they don't work.
 
 ## Dependencies
 
 `hyprland`, `hyprpaper`, `quickshell`, `kitty`, `pipewire` + `wireplumber`, `upower`, `ttf-jetbrains-mono-nerd`, and `hyprlock` for the Lock button. The control center also uses `networkmanager` (Wi-Fi), `bluez` + `bluez-utils` (Bluetooth), `power-profiles-daemon`, `brightnessctl` and `hyprsunset` (night light).
 
 Arch: `sudo pacman -S hyprland hyprpaper kitty pipewire wireplumber upower ttf-jetbrains-mono-nerd hyprlock networkmanager bluez bluez-utils power-profiles-daemon brightnessctl hyprsunset`, then get `quickshell` from the AUR (`yay -S quickshell`).
+
+Emacs: `sudo pacman -S emacs-wayland enchant hunspell-en_us jre-openjdk base-devel`, then `yay -S hunspell-pt-br ltex-ls-plus`. The first start downloads jinx and olivetti from MELPA and compiles jinx's small C module. Grammar checking is skipped if `ltex-ls-plus` isn't installed.
 
 Don't run another notification daemon (mako, dunst, swaync) alongside this one. Quickshell needs to own the notification service.
 
@@ -73,6 +76,22 @@ hyprctl reload   # or log out and back in
 | `SUPER + SHIFT + 1-9` | move window to workspace |
 | `SUPER + drag` | move (left) / resize (right) |
 | 3-finger swipe | next / previous workspace |
+
+### Emacs
+
+| keys | action |
+|---|---|
+| `C-c c` | capture a note into `~/notes/inbox.org` |
+| `C-c n` | open the notes folder |
+| `C-c a` | Org agenda |
+| `C-c w` | toggle the centered writing column |
+| `C-c g` | grammar language: pt-BR ⇄ en-US |
+| `M-n` / `M-p` | next / previous grammar issue |
+| `M-$` | fix the misspelled word at point |
+| `C-M-$` | change spell-check languages |
+| `C-\` | toggle accent input (fallback for dead keys) |
+
+Grammar is checked in Portuguese by default. To check one file in English, put `# LTeX: language=en-US` at its top (Org) or `<!-- LTeX: language=en-US -->` (Markdown).
 
 ## If something looks off
 

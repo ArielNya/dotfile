@@ -6,7 +6,7 @@ src="$(cd "$(dirname "$0")" && pwd)"
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
 mkdir -p "$cfg"
 
-for d in hypr kitty quickshell wallpapers; do
+for d in hypr kitty quickshell wallpapers emacs; do
     target="$cfg/$d"
     if [ -L "$target" ]; then
         rm "$target"
