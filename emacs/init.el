@@ -51,7 +51,9 @@
   (dashboard-icon-type 'nerd-icons)
   (dashboard-set-heading-icons t)
   (dashboard-set-file-icons t)
-  (dashboard-items '((recents . 6) (bookmarks . 4) (agenda . 5)))
+  (dashboard-items '((projects . 5) (recents . 6) (bookmarks . 4) (agenda . 5)))
+  (dashboard-projects-backend 'project-el)
+  (dashboard-item-names '(("Projects:" . "Stories:")))
   (dashboard-footer-messages '("SPC h h  keybinds   ·   SPC n n  new note   ·   SPC n f  find a note"))
   :config
   (dashboard-setup-startup-hook)
@@ -128,6 +130,8 @@
 
 ;;; Grammar: LanguageTool running locally through ltex-ls-plus
 (defvar my/ltex-lang "pt-BR")
+;; Each story folder sets its own language in .dir-locals.el (see my/new-story).
+(put 'my/ltex-lang 'safe-local-variable (lambda (v) (member v '("en-US" "pt-BR"))))
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
                '(((org-mode :language-id "org")
@@ -144,10 +148,11 @@
 (defun my/ltex-lang ()
   "Switch grammar checking between Portuguese and English."
   (interactive)
-  (setq my/ltex-lang (if (equal my/ltex-lang "pt-BR") "en-US" "pt-BR"))
+  (setq-default my/ltex-lang (if (equal (default-value 'my/ltex-lang) "pt-BR") "en-US" "pt-BR"))
   (when-let* ((server (and (featurep 'eglot) (eglot-current-server))))
     (eglot-signal-didChangeConfiguration server))
-  (message "Grammar: %s" my/ltex-lang))
+  (message "Grammar outside stories: %s (stories keep their own language)"
+           (default-value 'my/ltex-lang)))
 
 (with-eval-after-load 'flymake
   (general-def 'normal flymake-mode-map
@@ -208,6 +213,69 @@
   (interactive)
   (consult-ripgrep org-directory))
 
+;;; Stories: one folder each, with story.org, bible/ and chapters/
+(defvar my/stories-dir (expand-file-name "stories/" org-directory))
+(setq project-vc-extra-root-markers '("story.org")   ; a story folder is a project
+      project-switch-commands #'project-find-file)
+
+(defun my/story-root ()
+  (locate-dominating-file default-directory "story.org"))
+
+(defun my/slug (title)
+  (string-trim (replace-regexp-in-string "[^[:alnum:]]+" "-" (downcase title)) "-" "-"))
+
+(defun my/new-story (title lang)
+  "Create a story folder with an overview, a bible and a chapters folder."
+  (interactive (list (read-string "Story title: ")
+                     (completing-read "Story language: " '("en-US" "pt-BR") nil t)))
+  (let ((dir (expand-file-name (my/slug title) my/stories-dir)))
+    (when (file-exists-p dir) (user-error "%s already exists" dir))
+    (make-directory (expand-file-name "bible" dir) t)
+    (make-directory (expand-file-name "chapters" dir) t)
+    (with-temp-file (expand-file-name ".dir-locals.el" dir)
+      (prin1 `((nil . ((my/ltex-lang . ,lang)))) (current-buffer)))
+    (dolist (f '("characters" "places" "timeline" "lore"))
+      (with-temp-file (expand-file-name (format "bible/%s.org" f) dir)
+        (insert "#+title: " (capitalize f) "\n\n")))
+    (with-temp-file (expand-file-name "story.org" dir)
+      (insert "#+title: " title "\n\n* Summary\n\n* AO3\n- Fandom:\n- Rating:\n- Warnings:\n"
+              "- Relationships:\n- Characters:\n- Tags:\n\n* Chapter plan\n"))
+    (find-file (expand-file-name "story.org" dir))
+    (project-remember-project (project-current))))
+
+(defun my/new-chapter (title)
+  "Create the next numbered chapter in this story."
+  (interactive "sChapter title: ")
+  (let* ((root (or (my/story-root) (user-error "Not inside a story folder")))
+         (dir (expand-file-name "chapters" root))
+         (n (progn (make-directory dir t)
+                   (1+ (length (directory-files dir nil "\\`[0-9]+.*\\.org\\'"))))))
+    (find-file (expand-file-name (format "%02d-%s.org" n (my/slug title)) dir))
+    (insert (format "#+title: Chapter %d: %s\n\n" n title))
+    (save-buffer)))   ; saved right away so the next chapter gets the next number
+
+(defun my/story-file (name)
+  (find-file (expand-file-name name (or (my/story-root) (user-error "Not inside a story folder")))))
+
+(defun my/search-story (&optional initial)
+  "Search the text of this story, or of all notes outside a story."
+  (interactive)
+  (consult-ripgrep (or (my/story-root) org-directory) initial))
+
+(defun my/search-word ()
+  "Search this story for the word under the cursor."
+  (interactive)
+  (my/search-story (thing-at-point 'word t)))
+
+(defun my/ao3-copy ()
+  "Copy this chapter as HTML for AO3's HTML editor."
+  (interactive)
+  (require 'ox-html)
+  (let ((org-export-with-toc nil)
+        (org-export-with-section-numbers nil))
+    (kill-new (org-export-as 'html nil nil t)))
+  (message "Chapter copied as HTML. Paste it into AO3's HTML editor."))
+
 ;;; Keybind help (SPC h h)
 (defconst my/keys-text "
 Vim basics
@@ -223,11 +291,15 @@ Leader (SPC, or M-SPC while typing). which-key shows the rest as you type.
   SPC SPC   switch buffer             SPC :     run a command by name
   SPC f     files    f find · r recent · s save · d folder
   SPC b     buffers  b switch · k close · n/p next/previous
+  SPC p     story    o overview · c new chapter · f find file · b bible
+                     p switch story · (SPC n S makes a new story)
   SPC s     search   s in this file · h headings · n all notes
+                     p this story · w word under cursor · b this bible
   SPC n     notes    n new · f find · l link · b backlinks · r rename
                      c capture · i inbox note · a agenda · d notes folder
   SPC w     writing  w column · f focus · g word goal · t synonyms
                      d dictionary · l grammar pt-BR/en-US · a accents
+                     e copy chapter as AO3 HTML
   SPC h     help     h this screen · k key · b all keys · t tutorial
   SPC q     quit     q quit · r restart
 
@@ -273,6 +345,17 @@ Org
   "ss" '(consult-line :which-key "this file")
   "sh" '(consult-outline :which-key "headings")
   "sn" '(my/search-notes :which-key "all notes")
+  "sp" '(my/search-story :which-key "this story")
+  "sw" '(my/search-word :which-key "word under cursor")
+  "sb" `(,(lambda () (interactive) (consult-ripgrep (expand-file-name "bible" (or (my/story-root) (user-error "Not inside a story folder")))))
+         :which-key "this story's bible")
+
+  "p"  '(:ignore t :which-key "story")
+  "po" `(,(lambda () (interactive) (my/story-file "story.org")) :which-key "overview")
+  "pc" '(my/new-chapter :which-key "new chapter")
+  "pf" '(project-find-file :which-key "find file")
+  "pb" `(,(lambda () (interactive) (my/story-file "bible/")) :which-key "bible folder")
+  "pp" '(project-switch-project :which-key "switch story")
 
   "n"  '(:ignore t :which-key "notes")
   "nn" '(denote :which-key "new note")
@@ -283,6 +366,7 @@ Org
   "nc" '(org-capture :which-key "capture")
   "ni" `(,(lambda () (interactive) (org-capture nil "n")) :which-key "inbox note")
   "na" '(org-agenda :which-key "agenda")
+  "nS" '(my/new-story :which-key "new story")
   "nd" `(,(lambda () (interactive) (dired org-directory)) :which-key "notes folder")
 
   "w"  '(:ignore t :which-key "writing")
@@ -295,6 +379,7 @@ Org
   "ws" '(jinx-correct :which-key "fix spelling")
   "wL" '(jinx-languages :which-key "spelling languages")
   "wa" '(toggle-input-method :which-key "accent input")
+  "we" '(my/ao3-copy :which-key "copy for AO3")
 
   "h"  '(:ignore t :which-key "help")
   "hh" '(my/keys :which-key "keybinds")

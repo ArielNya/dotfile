@@ -90,6 +90,11 @@ hyprctl reload   # or log out and back in
 | `SPC n l` / `SPC n b` | link to a note / show backlinks |
 | `SPC n i` | quick note into `~/notes/inbox.org` |
 | `SPC n a` | agenda |
+| `SPC n S` | new story folder (asks title and language) |
+| `SPC p o` / `SPC p c` | story overview / new chapter |
+| `SPC p f` / `SPC p b` / `SPC p p` | file in this story / its bible / switch story |
+| `SPC s p` / `SPC s w` / `SPC s b` | search this story / the word under the cursor / its bible |
+| `SPC w e` | copy this chapter as HTML for AO3 |
 | `SPC s n` | search the text of all notes |
 | `SPC w w` / `SPC w f` | centered column / focus mode |
 | `SPC w g` | set a word goal (shown in the modeline) |
@@ -100,6 +105,8 @@ hyprctl reload   # or log out and back in
 | `]s` / `[s` | next / previous misspelling |
 | `]g` / `[g` | next / previous grammar issue |
 | `SPC h h` | keybind help |
+
+Stories live in `~/notes/stories/<name>/`: `story.org` (summary, AO3 info, chapter plan), `bible/` (characters, places, timeline, lore) and `chapters/01-….org`. Each story remembers its grammar language in its own `.dir-locals.el`, so an English story is checked in English and everything else stays in Portuguese.
 
 Grammar is checked in Portuguese by default. To check one file in English, put `# LTeX: language=en-US` at its top (Org) or `<!-- LTeX: language=en-US -->` (Markdown).
 
