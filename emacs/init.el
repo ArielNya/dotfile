@@ -60,7 +60,10 @@
 
 (use-package which-key
   :init (which-key-mode)
-  :custom (which-key-idle-delay 0.3))
+  :custom
+  (which-key-idle-delay 0.3)
+  (which-key-separator " → ")            ; points each key at its own label
+  (which-key-add-column-padding 3))      ; gap between entries
 
 ;;; Vim keys
 (use-package evil

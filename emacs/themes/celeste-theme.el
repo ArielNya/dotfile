@@ -105,7 +105,7 @@
    `(which-key-key-face ((t (:foreground ,magenta :weight bold))))
    `(which-key-group-description-face ((t (:foreground ,violet))))
    `(which-key-command-description-face ((t (:foreground ,text))))
-   `(which-key-separator-face ((t (:foreground ,overlay))))
+   `(which-key-separator-face ((t (:foreground ,muted))))
    ;; Dashboard, modeline, writing
    `(dashboard-banner-logo-title ((t (:foreground ,magenta :weight bold :height 1.3))))
    `(dashboard-heading ((t (:foreground ,violet :weight bold))))
