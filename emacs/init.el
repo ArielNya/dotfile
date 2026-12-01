@@ -309,8 +309,9 @@ Spelling & grammar
 
 Org
   TAB / S-TAB   fold heading / everything     M-RET      new heading
-  M-h / M-l     promote / demote              t          cycle TODO
+  M-h / M-l     promote / demote              C-c C-t    cycle TODO
   C-c C-l       insert link                   C-c C-c    toggle checkbox
+  C-c C-o       open link under cursor        M-j / M-k  move heading down / up
 ")
 
 (defun my/keys ()
