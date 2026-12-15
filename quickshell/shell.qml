@@ -9,6 +9,7 @@ ShellRoot {
             required property var modelData
             screen: modelData
             onPowerClicked: power.toggle()
+            onControlClicked: controlCenter.toggle()
         }
     }
 
@@ -16,4 +17,10 @@ ShellRoot {
     Notifications {}
     PowerMenu { id: power }
     Cheatsheet {}
+    ControlCenter {
+        id: controlCenter
+        onSettingsClicked: settings.toggle()
+        onPowerClicked: power.toggle()
+    }
+    SettingsWindow { id: settings }
 }

@@ -9,14 +9,15 @@ import Quickshell.Widgets
 PanelWindow {
     id: bar
     signal powerClicked()
+    signal controlClicked()
 
     anchors { top: true; left: true; right: true }
-    implicitHeight: 42
+    implicitHeight: 41
     color: "transparent"
 
     Rectangle {
         anchors.fill: parent
-        anchors.margins: 6
+        anchors.margins: 5
         anchors.bottomMargin: 0
         radius: Theme.radius
         color: Theme.baseTranslucent
@@ -59,7 +60,7 @@ PanelWindow {
                     MouseArea {
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Hyprland.dispatch("workspace " + ws.modelData.id)
+                        onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + ws.modelData.id + " })")
                     }
                 }
             }
@@ -138,6 +139,19 @@ PanelWindow {
                 text: (charging ? "󰂄 " : "󰁹 ") + Math.round((dev?.percentage ?? 0) * 100) + "%"
                 color: !charging && (dev?.percentage ?? 1) < 0.2 ? Theme.coral : Theme.violet
                 font { family: Theme.font; pixelSize: 13 }
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: "󰒓"
+                color: Theme.electric
+                font { family: Theme.font; pixelSize: 15 }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: bar.controlClicked()
+                }
             }
 
             Text {

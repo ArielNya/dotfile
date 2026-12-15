@@ -23,7 +23,8 @@ PanelWindow {
         bodySupported: true
         bodyMarkupSupported: true
         imageSupported: true
-        onNotification: n => n.tracked = true
+        // Do Not Disturb still lets critical notifications through
+        onNotification: n => n.tracked = !Settings.values.dnd || n.urgency === NotificationUrgency.Critical
     }
 
     Column {

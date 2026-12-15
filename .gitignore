@@ -1,0 +1,13 @@
+wallpapers/*
+!wallpapers/celeste.jpg
+emacs/elpa/
+emacs/eln-cache/
+emacs/eshell/
+emacs/auto-save-list/
+emacs/transient/
+emacs/recentf
+emacs/history
+emacs/places
+emacs/bookmarks
+emacs/url/
+emacs/projects

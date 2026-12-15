@@ -6,7 +6,7 @@ src="$(cd "$(dirname "$0")" && pwd)"
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
 mkdir -p "$cfg"
 
-for d in hypr kitty quickshell wallpapers; do
+for d in hypr kitty quickshell wallpapers emacs; do
     target="$cfg/$d"
     if [ -L "$target" ]; then
         rm "$target"
@@ -16,4 +16,12 @@ for d in hypr kitty quickshell wallpapers; do
     fi
     ln -s "$src/$d" "$target"
     echo "linked $target -> $src/$d"
+done
+
+# Emacs loads these instead of ~/.config/emacs when they exist, so move them aside.
+for old in "$HOME/.emacs" "$HOME/.emacs.el" "$HOME/.emacs.d"; do
+    if [ -e "$old" ] || [ -L "$old" ]; then
+        mv "$old" "$old.bak.$(date +%s)"
+        echo "backed up $old (Emacs would load it instead of $cfg/emacs)"
+    fi
 done
