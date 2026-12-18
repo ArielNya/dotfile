@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Emacs (code)
+GenericName=Code editor
+Comment=Emacs coding profile: evil, LSP, Magit
+Exec=sh -c 'exec emacs --init-directory "$HOME/.config/emacs-code" "$@"' sh %F
+Icon=emacs
+Terminal=false
+Categories=Development;TextEditor;
+StartupWMClass=Emacs

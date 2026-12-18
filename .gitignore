@@ -11,3 +11,7 @@ emacs/places
 emacs/bookmarks
 emacs/url/
 emacs/projects
+emacs-code/*
+!emacs-code/init.el
+!emacs-code/early-init.el
+!emacs-code/emacs-code.desktop
