@@ -15,7 +15,10 @@ local mod = "SUPER"
 local function autostart()
     hl.exec_cmd("pgrep -x hyprpaper || hyprpaper")
     hl.exec_cmd("pgrep -x qs || pgrep -x quickshell || qs")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end
+
+
 
 -- At login the config is read before the Wayland socket exists, so wait for start
 hl.on("hyprland.start", autostart)
@@ -135,6 +138,8 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.window.pin())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
+hl.bind(" + Print", hl.dsp.exec_cmd("hyprshot -m output"))
+
 
 local directions = { left = { -40, 0 }, right = { 40, 0 }, up = { 0, -40 }, down = { 0, 40 } }
 for key, d in pairs(directions) do
